@@ -1,4 +1,4 @@
-name: Build MOBILE BD ADMIN APK
+name: Build MOBILE BD PLUS ADMIN APK
 
 on:
   push:
