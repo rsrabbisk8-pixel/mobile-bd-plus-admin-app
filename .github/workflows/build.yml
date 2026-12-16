@@ -1,4 +1,4 @@
-name: Build MOBILE BD PLUS ADMIN APK
+name: Build MOBILE BD ADMIN APK
 
 on:
   push:
@@ -11,6 +11,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Check Admin index.html exists
+        run: |
+          ls -la
+          ls -la www
+          test -f www/index.html
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -27,7 +33,9 @@ jobs:
         run: |
           npm install -g cordova
           cordova create adminapp com.rsrabbi.mobilebdadmin "MOBILE BD ADMIN"
+          rm -rf adminapp/www/*
           cp -r www/* adminapp/www/
+          test -f adminapp/www/index.html
           cd adminapp
           cordova platform add android
           cordova build android
