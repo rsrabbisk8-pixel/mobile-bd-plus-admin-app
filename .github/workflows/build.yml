@@ -1,4 +1,4 @@
-name: MOBILE BD APK
+name: Build MOBILE BD ADMIN APK
 
 on:
   push:
@@ -23,17 +23,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Cordova & Build Admin APK
+      - name: Install Cordova & Build MOBILE BD ADMIN APK
         run: |
           npm install -g cordova
-          cordova create adminapp com.rsrabbi.stockadmin "Stock Admin"
+          cordova create adminapp com.rsrabbi.mobilebdadmin "MOBILE BD ADMIN"
           cp -r www/* adminapp/www/
           cd adminapp
           cordova platform add android
           cordova build android
 
-      - name: Upload Admin APK
+      - name: Upload MOBILE BD ADMIN APK
         uses: actions/upload-artifact@v4
         with:
-          name: StockAdmin-APK
+          name: MOBILE-BD-ADMIN-APK
           path: adminapp/platforms/android/app/build/outputs/apk/debug/app-debug.apk
